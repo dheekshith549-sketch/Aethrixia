@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #08090d;
+  --color-surface: #11131b;
+  --color-card: #171922;
+  --color-accent: #815cff;
+  --color-accent-soft: #a78bfa;
+  --color-ink: #f5f5fa;
+  --color-muted: #a1a1b5;
+  --color-line: rgba(245, 245, 250, 0.08);
+  --color-line-strong: rgba(245, 245, 250, 0.16);
+
+  --font-display: "Exo 2", system-ui, sans-serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #08090d;
+    color: #f5f5fa;
+    font-family: "Montserrat", system-ui, sans-serif;
+    scroll-padding-top: 84px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Exo 2", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #815cff;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle atmospheric floating animation for the hero visual (compositor-only) */
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-hero-float {
+  animation: hero-float 9s ease-in-out infinite;
+}
+
+/* Subtle entrance transition */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Clean glow utility used sparingly for primary brand actions */
+.cta-glow {
+  box-shadow: 0 0 28px -6px rgba(129, 92, 255, 0.55);
+}
+
+.cta-glow:hover {
+  box-shadow: 0 0 36px -4px rgba(167, 139, 250, 0.7);
+}
+
+/* Dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272b3a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4258;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-float,
+  .animate-fade-up {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
